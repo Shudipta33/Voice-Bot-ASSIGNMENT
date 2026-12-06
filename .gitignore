@@ -1,0 +1,8 @@
+node_modules/
+.env
+data/sessions/
+data/test-audio/
+reports/
+*.log
+client/node_modules/
+data/memory.json
