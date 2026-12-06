@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/*
+  Palette (3 colours):
+    Paper  #F5F7F0  page background - a green-tinted off-white
+    Pine   #1F2B22  headings and text - deep green-black; tonal partner of Paper
+    Zest   #C6F135  the one thing to press - lime, the "citrus" accent
+  The zinc and sky scales used inside the copied Kokonut / Watermelon components are
+  re-pointed at tints of Pine and Zest, so every component inherits the palette
+  without hand-editing each class.
+*/
+@theme {
+  --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-mono: Arial, "Helvetica Neue", Helvetica, sans-serif;
+
+  --color-paper: #f5f7f0;
+  --color-mist: #eaeee3;
+  --color-ink: #1f2b22;
+  --color-zest: #c6f135;
+  --color-zest-deep: #8fb21a;
+
+  --color-black: #1f2b22;
+  --color-primary: #c6f135;
+  --color-primary-foreground: #1f2b22;
+
+  --color-zinc-50: #f0f3eb;
+  --color-zinc-100: #e6ebe0;
+  --color-zinc-200: #d5dccf;
+  --color-zinc-300: #b9c3b3;
+  --color-zinc-400: #8e9a8b;
+  --color-zinc-500: #6a776a;
+  --color-zinc-600: #4f5c51;
+  --color-zinc-700: #3a473d;
+  --color-zinc-800: #2a362d;
+  --color-zinc-900: #1f2b22;
+  --color-zinc-950: #141c16;
+  --color-neutral-100: #e6ebe0;
+
+  --color-sky-50: #f4fcdc;
+  --color-sky-300: #dcf68a;
+  --color-sky-400: #cff45a;
+  --color-sky-500: #c6f135;
+  --color-sky-600: #5f7a0c;
+  --color-sky-950: #2a3608;
+}
+
+/* The app is light-only by design; keep components from switching on OS dark mode. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--color-zest);
+  color: var(--color-ink);
+}
+
+/*
+  Liquid glass. Translucent white over a slowly moving colour field, blurred and saturated
+  (backdrop-filter), with a bright top edge and a soft specular sheen, like light on a curved
+  sheet of glass. Kept low-contrast so text stays crisp and the page stays professional.
+*/
+@layer components {
+  .glass {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(140deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.34));
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    backdrop-filter: blur(24px) saturate(170%);
+    border: 1px solid rgb(255 255 255 / 0.7);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.95),
+      inset 0 -1px 0 rgb(31 43 34 / 0.06),
+      0 1px 2px rgb(31 43 34 / 0.05),
+      0 18px 40px -18px rgb(31 43 34 / 0.28);
+  }
+  .glass::before {
+    /* specular sheen: a soft highlight sweeping in from the top-left edge */
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      radial-gradient(120% 60% at 0% 0%, rgb(255 255 255 / 0.55), transparent 55%),
+      radial-gradient(80% 50% at 100% 100%, rgb(198 241 53 / 0.08), transparent 60%);
+  }
+  .glass-soft {
+    background: rgb(255 255 255 / 0.5);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(150%);
+    border: 1px solid rgb(255 255 255 / 0.75);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 6px 18px -12px rgb(31 43 34 / 0.25);
+  }
+  .glass-dark {
+    background: linear-gradient(140deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03));
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 20px 50px -20px rgb(0 0 0 / 0.5);
+  }
+}

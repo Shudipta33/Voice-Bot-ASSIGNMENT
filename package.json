@@ -1,0 +1,38 @@
+{
+  "name": "voice-agent-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Real-time voice agent MVP: mic -> VAD -> STT -> LLM (+tools) -> TTS -> speaker, with barge-in, metrics and persistence.",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "fixture": "tsx scripts/make-fixture-wav.ts",
+    "gen:audio": "tsx scripts/gen-utterances.ts",
+    "replay": "tsx scripts/replay.ts",
+    "report": "tsx scripts/latency-report.ts",
+    "setup": "npm install && npm --prefix client install && npm --prefix client run build",
+    "client:dev": "npm --prefix client run dev",
+    "client:build": "npm --prefix client run build"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.40.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mongodb": "^6.8.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.5.0",
+    "@types/ws": "^8.5.12",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  }
+}

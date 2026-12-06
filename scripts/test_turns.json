@@ -1,0 +1,85 @@
+{
+  "_note": "The 20 spoken lines used for the latency report. 'tool' marks turns expected to call a tool.",
+  "turns": [
+    {
+      "text": "Hello, can you hear me?",
+      "tool": false
+    },
+    {
+      "text": "My name is Alex and I work on robotics.",
+      "tool": false
+    },
+    {
+      "text": "Remember that my exam is on the fifth of December.",
+      "tool": false
+    },
+    {
+      "text": "What time is it right now?",
+      "tool": true
+    },
+    {
+      "text": "How many days until my exam?",
+      "tool": true
+    },
+    {
+      "text": "Explain what a PID controller does in simple words.",
+      "tool": false
+    },
+    {
+      "text": "Give me one example of where it is used.",
+      "tool": false
+    },
+    {
+      "text": "What is the capital of Japan?",
+      "tool": false
+    },
+    {
+      "text": "And roughly how many people live there?",
+      "tool": false
+    },
+    {
+      "text": "Suggest a quick dinner I can make in fifteen minutes.",
+      "tool": false
+    },
+    {
+      "text": "Make it vegetarian.",
+      "tool": false
+    },
+    {
+      "text": "What is twelve times seventeen?",
+      "tool": false
+    },
+    {
+      "text": "Remember that my favourite colour is green.",
+      "tool": false
+    },
+    {
+      "text": "What do you remember about me?",
+      "tool": false
+    },
+    {
+      "text": "Tell me a fun fact about space.",
+      "tool": false
+    },
+    {
+      "text": "Give me a tip to focus while studying.",
+      "tool": false
+    },
+    {
+      "text": "What day of the week is it today?",
+      "tool": true
+    },
+    {
+      "text": "Summarise what we talked about.",
+      "tool": false
+    },
+    {
+      "text": "What was my name again?",
+      "tool": false
+    },
+    {
+      "text": "Thanks, that is all.",
+      "tool": false
+    }
+  ]
+}
